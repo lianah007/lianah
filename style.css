@@ -1,0 +1,235 @@
+:root {
+    --primary-color: #008b8b;
+    --text-dark: #333;
+    --text-light: #fff;
+    --gray: #f4f4f4;
+}
+
+body {
+    font-family: Arial;
+    background-color: #ececee;
+    margin: 0;
+    padding: 40px 0;
+    display: flex;
+    justify-content: center;
+}
+
+.contaire {
+    background: white;
+    display: flex;
+    flex-wrap: wrap;
+    /* width: 850px; */
+    margin: auto;
+    max-width: 900px;
+     padding: 20px; 
+    box-sizing: border-box;
+    border: 12px solid var(--primary-color); 
+     box-shadow: 0 10px 30px rgba(0, 0, 0, 0.15); 
+}
+
+.header {
+     display: flex; 
+     align-items: center; 
+     margin-bottom: 40px;
+     border-radius: 5%; 
+     padding-bottom: 30px; 
+     border-bottom: 2px solid #eee; 
+    background: #f0e68c;
+    width: 100%; /* rendu full-width pour mieux se redimensionner */
+    padding: 24px; /* padding réduit pour mobile */
+}
+
+.contact {
+    background-color: gray;
+    color: white;
+    padding: 12px 18px;
+    border-radius: 0 50px 50px 0;
+    margin-left: 0; /* supprimé la marge fixe qui cassait le layout mobile */
+    font-size: 0.9em;
+    align-self: flex-start;
+}
+
+.profil {
+    text-align: center;
+    display: flex; 
+    flex-direction: row;
+    align-items: center;
+    gap: 20px;
+    padding-top: 10px;
+}
+
+.photo img {
+    width: 120px; /* dimension fixe mais responsive via max-width */
+    max-width: 100%;
+    height: auto;
+    border-radius: 50%;
+    box-shadow: 0 4px 10px rgba(0, 0, 0, 0.1);
+}
+
+.title h1 {
+    color: var(--primary-color);
+    margin: 0;
+    font-size: 1.8em;
+}
+
+.title h2 {
+    margin: 5px 0;
+    font-weight: 300;
+    color: #666;
+}
+
+.main {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 50px;
+    /* width: 65%; */
+    padding: 20px;
+}
+
+h3 {
+    color: var(--primary-color);
+    border-bottom: 2px solid var(--primary-color);
+    padding-bottom: 5px;
+    font-size: 1.1em;
+    letter-spacing: 1px;
+}
+
+.item {margin-bottom: 15px; }
+
+.year { font-weight: bold; color: var(--primary-color); margin-bottom: 2px;}
+
+.skill { margin-bottom: 15px;}
+
+.bar {
+    background: #e0e0e0;
+    height: 8px;
+    border-radius: 4px;
+    margin-top: 5px;
+    position: relative;
+}
+
+.progress {
+    background: var(--primary-color);
+    height: 100%;
+    border-radius: 4px;
+    position: relative;
+}
+
+.hobbies span {
+    display: inline-block;
+    background: var(--primary-color);
+    padding: 5px 12px;
+    margin: 5px;
+    border-radius: 20px;
+    font-size: 0.85em;
+}
+
+.footer {
+    margin-top: 50px;
+    padding: 20px;
+    background-color: var(--primary-color);
+    color: white;
+    text-align: center;
+    display: flex;
+    border-radius: 10px;
+    align-items: center;
+    justify-content: space-between;
+    flex-wrap: wrap;
+}
+
+.footer .name {
+    font-size: 1.4rem; /* réduit pour mobile */
+    font-weight: bold;
+    color: #f0e68c;
+    margin-right: 20px;
+}
+
+.footer-content p{
+    margin: 0;
+    font-size: 0.9em;
+    margin-right: 20px;
+}
+
+.footer-links {
+    margin: 10px 0;
+    font-size: 0.8em;
+    display: flex;
+    justify-content: center;
+    gap: 12px;   
+}
+
+.social-icons {
+    margin-top: 10px;
+}
+
+.social-icons a {
+    color: white;
+    text-decoration: none;
+    margin: 0 6px;
+    font-size: 0.85em;
+    padding: 6px 10px;
+    border: 1px solid white;
+    border-radius: 5px;
+    transition: 0.3s;
+}
+
+.social-icons a:hover {
+    background-color: white;
+    color: var(--primary-color);
+}
+
+/* responsive pour telephone */
+@media screen and (max-width:768px) {
+    body {
+        padding: 20px 10px;
+    }
+    .contaire {
+        flex-direction: column;
+        padding: 14px;
+        border-width: 8px;
+    }
+    .header {
+        width: 100%;
+        padding: 16px;
+        flex-direction: column;
+        gap: 12px;
+        align-items: center;
+        text-align: center;
+    }
+    .main {
+        grid-template-columns: 1fr; /* une colonne sur mobile */
+        gap: 20px;
+        width: 100%;
+        padding: 10px;
+    }
+    .profil {
+        width: 100%;
+        height: auto;
+        text-align: center;
+        flex-direction: column;
+        gap: 8px;
+    }
+    .photo img {
+        width: 110px;
+        height: 110px;
+        margin: 0;
+    }
+    .contact{
+        align-self: center;
+        margin-left: 0;
+        border-radius: 20px;
+    }
+    .skill{
+        width: 100%;
+    }
+    .footer {
+        flex-direction: column;
+        gap: 10px;
+        text-align: center;
+    }
+    .footer .name {
+        margin-right: 0;
+        font-size: 1.2rem;
+    }
+    .footer-content p{ margin-right: 0; }
+}
